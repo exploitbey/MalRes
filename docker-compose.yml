@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  malres:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: malres-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./yara_rules:/app/yara_rules
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - LOG_LEVEL=INFO
+      - MAX_FILE_SIZE_MB=100
+      - AUTO_DELETE_FILES=true
+      - MAX_CONCURRENT_ANALYSES=5
+      # Set your VirusTotal API key here (optional)
+      # - VT_API_KEY=your_api_key_here
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

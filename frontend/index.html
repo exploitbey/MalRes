@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TurkHackTeam | MalRes</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="red-aura"></div>
+    
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header class="header">
+            <div class="brand">
+                <div class="tht-badge">THT</div>
+                <h1>MALRES <span>PLATFORM</span></h1>
+            </div>
+            <nav class="nav-links">
+                <button class="nav-btn active" onclick="showView('analyze')" id="btn-analyze">[ SCAN ]</button>
+                <button class="nav-btn" onclick="showView('history')" id="btn-history">[ HISTORY ]</button>
+                <a href="/docs" target="_blank" class="nav-btn" style="text-decoration:none">[ API ]</a>
+            </nav>
+        </header>
+
+        <!-- MAIN TERMINAL PANEL -->
+        <main class="main-panel">
+            
+            <!-- UPLOAD SECTION -->
+            <div id="upload-zone" class="upload-zone"
+                 ondragover="handleDragOver(event)"
+                 ondragleave="handleDragLeave(event)"
+                 ondrop="handleDrop(event)"
+                 onclick="document.getElementById('file-input').click()">
+                <div class="radar-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <h2>Drop Target Payload</h2>
+                <p>Awaiting executable, document, or script for static analysis...</p>
+                <input type="file" id="file-input" style="display:none;" onchange="handleFileSelect(event)">
+            </div>
+
+            <!-- PROGRESS SECTION -->
+            <div id="progress-section" class="progress-section">
+                <div class="progress-header">
+                    <h3 style="text-transform:uppercase; letter-spacing:2px; color:var(--accent-red)">Initializing Scan Engine...</h3>
+                    <span id="progress-percent" style="font-family:var(--font-mono); font-size:18px; color:var(--accent-red)">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div class="step-grid" id="progress-steps">
+                    <!-- Populated by JS, but keeping structure for CSS -->
+                    <div class="step-item" data-step="hash_calculator">01 // HASH CALCULATION</div>
+                    <div class="step-item" data-step="file_identifier">02 // MAGIC BYTES</div>
+                    <div class="step-item" data-step="pe_analyzer">03 // PE/ELF PARSING</div>
+                    <div class="step-item" data-step="strings_extractor">04 // STRING EXTRACTION</div>
+                    <div class="step-item" data-step="entropy_analyzer">05 // ENTROPY ANALYSIS</div>
+                    <div class="step-item" data-step="yara_scanner">06 // YARA SIGNATURES</div>
+                    <div class="step-item" data-step="mitre_mapper">07 // MITRE ATT&CK</div>
+                </div>
+            </div>
+
+            <!-- RESULTS SECTION -->
+            <div id="results-section" class="results-section">
+                <!-- Dynamically populated by app.js -->
+            </div>
+
+            <!-- HISTORY SECTION -->
+            <div id="history-section" class="history-section">
+                <h3 style="margin-bottom:20px; text-transform:uppercase; border-bottom:1px solid var(--border-glow); padding-bottom:10px;">Archived Scans</h3>
+                <div id="history-list" class="history-grid">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="footer">
+            SYSTEM ONLINE • SECURE CONNECTION • <span class="exploit-sig">ExploitBey</span>
+        </footer>
+
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/static/js/stars.js"></script>
+    <script src="/static/js/mouse.js"></script>
+    <script src="/static/js/charts.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

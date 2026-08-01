@@ -1,0 +1,73 @@
+# ============================================
+# MalRes - Malware Research System
+# .gitignore
+# ============================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+.eggs/
+
+# --- Virtual Environment ---
+venv/
+env/
+.venv/
+ENV/
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# --- Environment & Secrets ---
+.env
+*.env.local
+*.env.production
+
+# --- Database ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Uploads & Analysis ---
+uploads/
+temp/
+reports/
+*.exe
+*.dll
+*.scr
+*.bat
+*.cmd
+*.vbs
+*.js.malware
+*.ps1.malware
+
+# --- Logs ---
+logs/
+*.log
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Docker ---
+docker-compose.override.yml
+
+# --- Coverage & Testing ---
+htmlcov/
+.coverage
+.pytest_cache/
+.mypy_cache/

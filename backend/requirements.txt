@@ -1,0 +1,40 @@
+# ============================================
+# MalRes - Python Dependencies
+# Install: pip install -r requirements.txt
+# ============================================
+
+# --- Web Framework ---
+fastapi==0.115.12
+uvicorn[standard]==0.34.3
+python-multipart==0.0.20
+websockets==15.0.1
+
+# --- Database ---
+sqlalchemy==2.0.41
+aiosqlite==0.21.0
+
+# --- Configuration ---
+pydantic-settings==2.9.1
+python-dotenv==1.1.0
+
+# --- Malware Analysis ---
+pefile==2024.8.26
+yara-python==4.5.1
+python-magic-bin==0.4.14
+lief==0.16.5
+
+# --- HTTP Client (VirusTotal) ---
+httpx==0.28.1
+
+# --- Reporting ---
+reportlab==4.4.0
+
+# --- CLI ---
+typer==0.16.0
+rich==14.0.0
+
+# --- Logging ---
+structlog==25.4.0
+
+# --- Security ---
+aiofiles==24.1.0

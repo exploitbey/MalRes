@@ -1,0 +1,386 @@
+/* ============================================
+   MalRes - Crimson Aura Dark Theme (THT Edition)
+   Pure black background with deep red glowing accents
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+    --bg-void: #060205;
+    --bg-panel: rgba(15, 5, 10, 0.8);
+    --bg-elevated: rgba(25, 10, 15, 0.9);
+    
+    --border-dim: #1a1a1a;
+    --border-glow: rgba(229, 0, 0, 0.3);
+    --border-focus: #e50000;
+
+    --text-primary: #ffffff;
+    --text-secondary: #a3a3a3;
+    --text-muted: #525252;
+
+    --accent-red: #e50000;
+    --accent-red-glow: rgba(229, 0, 0, 0.6);
+    --accent-red-dim: rgba(229, 0, 0, 0.1);
+    
+    --status-success: #00ff66;
+    --status-warning: #ffb800;
+
+    --font-sans: 'Chakra Petch', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: linear-gradient(135deg, #050103 0%, #1a050a 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ============================================
+   Red Aura Backlight
+   ============================================ */
+.red-aura {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60vw;
+    height: 60vh;
+    background: radial-gradient(ellipse, rgba(229,0,0,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(50px);
+}
+
+/* ============================================
+   Layout
+   ============================================ */
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    z-index: 10;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-glow);
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px -15px rgba(229, 0, 0, 0.1);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.tht-badge {
+    background: var(--accent-red);
+    color: #fff;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-size: 18px;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px var(--accent-red-glow);
+    text-transform: uppercase;
+}
+
+.brand h1 {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.brand h1 span {
+    color: #fff;
+    font-weight: 600;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid var(--border-dim);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    border-color: var(--accent-red);
+    color: var(--text-primary);
+    box-shadow: inset 0 0 10px var(--accent-red-dim);
+}
+
+/* ============================================
+   Main Panel Container
+   ============================================ */
+.main-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--accent-red);
+    border-radius: 4px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 50px rgba(229, 0, 0, 0.15), inset 0 0 20px rgba(229, 0, 0, 0.05);
+    padding: 40px;
+    flex-grow: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Corner Accents */
+.main-panel::before, .main-panel::after {
+    content: ''; position: absolute; width: 20px; height: 20px; border: 2px solid var(--accent-red);
+}
+.main-panel::before { top: 0; left: 0; border-right: none; border-bottom: none; }
+.main-panel::after { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+/* ============================================
+   Upload Zone
+   ============================================ */
+.upload-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    border: 1px dashed var(--text-muted);
+    background: rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 20px 0;
+}
+
+.upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--accent-red);
+    background: var(--accent-red-dim);
+}
+
+.radar-icon {
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--accent-red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: var(--accent-red);
+    box-shadow: 0 0 20px var(--accent-red-glow);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(229, 0, 0, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(229, 0, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(229, 0, 0, 0); }
+}
+
+.upload-zone h2 {
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.upload-zone p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* ============================================
+   Progress UI
+   ============================================ */
+.progress-section { display: none; }
+.progress-section.active { display: block; }
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-dim);
+    padding-bottom: 10px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 2px;
+    background: var(--border-dim);
+    margin-bottom: 30px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--accent-red);
+    width: 0%;
+    transition: width 0.3s;
+    box-shadow: 0 0 10px var(--accent-red);
+}
+
+.step-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.step-item {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-dim);
+    padding: 15px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: 0.3s;
+}
+
+.step-item.running {
+    border-color: var(--accent-red);
+    color: var(--text-primary);
+    box-shadow: inset 0 0 15px var(--accent-red-dim);
+}
+
+.step-item.completed {
+    border-color: var(--status-success);
+    color: var(--status-success);
+}
+
+/* ============================================
+   Results UI
+   ============================================ */
+.results-section { display: none; }
+.results-section.active { display: block; }
+
+.result-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--border-dim);
+    margin-bottom: 20px;
+}
+
+.result-card-header {
+    padding: 15px 20px;
+    background: rgba(229, 0, 0, 0.05);
+    border-bottom: 1px solid var(--border-glow);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.result-card-header:hover {
+    background: rgba(229, 0, 0, 0.1);
+}
+
+.result-card-body {
+    padding: 20px;
+    display: none;
+}
+.result-card.open .result-card-body {
+    display: block;
+}
+
+.result-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 13px; }
+.result-table th { text-align: left; padding: 10px; color: var(--text-secondary); border-bottom: 1px solid var(--border-glow); }
+.result-table td { padding: 10px; border-bottom: 1px solid var(--border-dim); color: var(--text-primary); word-break: break-all; }
+
+/* ============================================
+   History View
+   ============================================ */
+.history-section { display: none; }
+.history-section.active { display: block; }
+
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.history-card {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid var(--border-dim);
+    padding: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.history-card:hover {
+    border-color: var(--accent-red);
+    background: rgba(229,0,0,0.05);
+}
+
+.history-card h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-card p {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.footer {
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.exploit-sig {
+    color: var(--accent-red);
+    font-weight: 700;
+}
+
+/* Helpers */
+.text-red { color: var(--accent-red); }
+.text-green { color: var(--status-success); }
+.mono { font-family: var(--font-mono); }
+.badge { padding: 2px 8px; border-radius: 2px; font-size: 11px; font-weight: 700; font-family: var(--font-mono); }
+.badge-red { background: rgba(229,0,0,0.2); color: var(--accent-red); border: 1px solid var(--accent-red); }
+.badge-green { background: rgba(0,255,102,0.1); color: var(--status-success); border: 1px solid var(--status-success); }
+.badge-orange { background: rgba(255,184,0,0.1); color: var(--status-warning); border: 1px solid var(--status-warning); }
+
+.toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 100; }
+.toast { background: var(--bg-void); border: 1px solid var(--border-glow); padding: 15px; margin-top: 10px; font-family: var(--font-mono); font-size: 12px; box-shadow: 0 0 20px rgba(229,0,0,0.2); border-left: 4px solid var(--accent-red); }
